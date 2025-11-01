@@ -1,22 +1,23 @@
 function volume_sphere() {
-  // Get input value
-  const radiusInput = document.getElementById('radius').value;
+  // Get the radius value
+  let radius = document.getElementById('radius').value;
 
   // Convert to number
-  const radius = parseFloat(radiusInput);
+  radius = parseFloat(radius);
 
-  // Calculate volume if valid radius
-  let volume;
+  // Reference to output field
+  const volumeField = document.getElementById('volume');
+
+  // Validation
   if (isNaN(radius) || radius < 0) {
-    volume = NaN;
+    volumeField.value = 'NaN';
   } else {
-    volume = (4 / 3) * Math.PI * Math.pow(radius, 3);
-    volume = volume.toFixed(4); // Round to 4 decimal places
+    // Calculate volume
+    const volume = (4 / 3) * Math.PI * Math.pow(radius, 3);
+    // Display rounded result
+    volumeField.value = volume.toFixed(4);
   }
 
-  // Display the result
-  document.getElementById('volume').value = volume;
-
-  // Prevent form submission (page reload)
+  // Prevent form submission (no page reload)
   return false;
 }

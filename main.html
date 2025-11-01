@@ -2,13 +2,14 @@
 <html>
 <head>
   <title>Volume of a Sphere</title>
+  <meta charset="UTF-8">
 </head>
 <body>
-  <h2>Calculate Volume of a Sphere</h2>
+  <h2>Volume of a Sphere</h2>
 
-  <form onsubmit="return volume_sphere()">
-    <label for="radius">Enter radius:</label>
-    <input type="text" id="radius" placeholder="Enter radius">
+  <form id="MyForm" onsubmit="return volume_sphere()">
+    <label for="radius">Radius:</label>
+    <input type="number" id="radius" step="any">
 
     <br><br>
 
